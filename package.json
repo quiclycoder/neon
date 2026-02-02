@@ -1,0 +1,22 @@
+{
+  "name": "neon",
+  "version": "1.0.0",
+  "description": "This project consists of a Next.js frontend and a Nest.js backend.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "offckb node"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/quiclycoder/Neon_CKB_chain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/quiclycoder/Neon_CKB_chain/issues"
+  },
+  "homepage": "https://github.com/quiclycoder/Neon_CKB_chain#readme"
+}

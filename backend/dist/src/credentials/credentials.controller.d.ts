@@ -5,8 +5,50 @@ export declare class CredentialsController {
     issue(dto: CreateCredentialDto): Promise<{
         success: boolean;
         message: string;
-        credential: import("./credentials.service").Credential;
+        credential: {
+            id: string;
+            title: string;
+            description: string;
+            recipientName: string;
+            recipientEmail: string;
+            cotaId: string | null;
+            ipfsHash: string | null;
+            issuerId: string;
+            createdAt: Date;
+            updatedAt: Date;
+            txHash: string | null;
+            credentialType: string;
+            status: string;
+        };
     }>;
-    findAll(): Promise<import("./credentials.service").Credential[]>;
-    findOne(id: string): Promise<import("./credentials.service").Credential | undefined>;
+    findAll(): Promise<{
+        id: string;
+        title: string;
+        description: string;
+        recipientName: string;
+        recipientEmail: string;
+        cotaId: string | null;
+        ipfsHash: string | null;
+        issuerId: string;
+        createdAt: Date;
+        updatedAt: Date;
+        txHash: string | null;
+        credentialType: string;
+        status: string;
+    }[]>;
+    findOne(id: string): Promise<{
+        id: string;
+        title: string;
+        description: string;
+        recipientName: string;
+        recipientEmail: string;
+        cotaId: string | null;
+        ipfsHash: string | null;
+        issuerId: string;
+        createdAt: Date;
+        updatedAt: Date;
+        txHash: string | null;
+        credentialType: string;
+        status: string;
+    } | null>;
 }

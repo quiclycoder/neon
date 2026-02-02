@@ -34,6 +34,9 @@ model Credential {
   issuer         Organization @relation(fields: [issuerId], references: [id])
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+  txHash         String?
+  credentialType String
+  status         String   @default("pending")
 }
 
 model VerificationRequest {

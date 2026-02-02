@@ -12,12 +12,14 @@ const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
 const dashboard_module_1 = require("./dashboard/dashboard.module");
 const credentials_module_1 = require("./credentials/credentials.module");
+const relayer_module_1 = require("./relayer/relayer.module");
+const prisma_module_1 = require("./prisma/prisma.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [dashboard_module_1.DashboardModule, credentials_module_1.CredentialsModule],
+        imports: [dashboard_module_1.DashboardModule, credentials_module_1.CredentialsModule, relayer_module_1.RelayerModule, prisma_module_1.PrismaModule],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })

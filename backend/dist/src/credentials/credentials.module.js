@@ -10,11 +10,14 @@ exports.CredentialsModule = void 0;
 const common_1 = require("@nestjs/common");
 const credentials_service_1 = require("./credentials.service");
 const credentials_controller_1 = require("./credentials.controller");
+const relayer_module_1 = require("../relayer/relayer.module");
+const prisma_module_1 = require("../prisma/prisma.module");
 let CredentialsModule = class CredentialsModule {
 };
 exports.CredentialsModule = CredentialsModule;
 exports.CredentialsModule = CredentialsModule = __decorate([
     (0, common_1.Module)({
+        imports: [relayer_module_1.RelayerModule, prisma_module_1.PrismaModule],
         controllers: [credentials_controller_1.CredentialsController],
         providers: [credentials_service_1.CredentialsService],
     })

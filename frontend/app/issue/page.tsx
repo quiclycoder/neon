@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import { ArrowLeft, Upload, FileText, User, Mail, Building, CheckCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { ccc } from "@ckb-ccc/connector-react";
 import styles from "./IssueCredential.module.css";
 
 interface CredentialFormData {
@@ -31,17 +32,37 @@ export default function IssueCredentialPage() {
         setFormData(prev => ({ ...prev, [name]: value }));
     };
 
+    const { wallet } = ccc.useCcc();
+    const signer = ccc.useSigner();
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+
+        if (!signer) {
+            alert("Please connect your wallet first!");
+            return;
+        }
+
         setIsSubmitting(true);
 
         try {
+            // Get address
+            const address = await signer.getRecommendedAddress();
+
+            // User signs a message to authorize issuance
+            const message = `Issue Credential: ${formData.title} for ${formData.recipientName}`;
+            const signature = await signer.signMessage(message);
+
             const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'}/credentials/issue`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify(formData),
+                body: JSON.stringify({
+                    ...formData,
+                    signature, // Send signature to backend
+                    issuerAddress: address, // Send wallet address
+                }),
             });
 
             if (response.ok) {
@@ -52,6 +73,7 @@ export default function IssueCredentialPage() {
             }
         } catch (error) {
             console.error('Failed to issue credential:', error);
+            alert("Failed to sign or issue. See console.");
         } finally {
             setIsSubmitting(false);
         }

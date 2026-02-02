@@ -2,13 +2,14 @@
 
 import React, { CSSProperties, useMemo } from "react";
 import { ccc } from "@ckb-ccc/connector-react";
+import { OFF_CKB_CONFIG, OffCKBClient } from "../lib/offckb";
 
 export function CCCProvider({ children }: { children: React.ReactNode }) {
+    const offCkbClient = useMemo(() => new OffCKBClient(), []);
+
     const defaultClient = useMemo(() => {
-        return process.env.NEXT_PUBLIC_IS_MAINNET === "true"
-            ? new ccc.ClientPublicMainnet()
-            : new ccc.ClientPublicTestnet();
-    }, []);
+        return offCkbClient;
+    }, [offCkbClient]);
 
     return (
         <ccc.Provider
@@ -28,6 +29,10 @@ export function CCCProvider({ children }: { children: React.ReactNode }) {
             }}
             defaultClient={defaultClient}
             clientOptions={[
+                {
+                    name: "OffCKB Devnet",
+                    client: offCkbClient,
+                },
                 {
                     name: "CKB Testnet",
                     client: new ccc.ClientPublicTestnet(),

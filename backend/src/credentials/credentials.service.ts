@@ -1,4 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import { RelayerService } from '../relayer/relayer.service';
+import { helpers } from '@ckb-lumos/lumos';
+import { PrismaService } from '../prisma/prisma.service';
+import { Credential } from '@prisma/client';
 
 export interface CreateCredentialDto {
     title: string;
@@ -6,48 +10,65 @@ export interface CreateCredentialDto {
     recipientName: string;
     recipientEmail: string;
     credentialType: string;
-}
-
-export interface Credential {
-    id: string;
-    title: string;
-    description: string;
-    recipientName: string;
-    recipientEmail: string;
-    credentialType: string;
-    issuedAt: Date;
-    status: 'pending' | 'minted' | 'revoked';
-    txHash?: string;
+    signature?: string;
+    issuerAddress?: string;
 }
 
 @Injectable()
 export class CredentialsService {
-    private credentials: Credential[] = [];
+    constructor(
+        private readonly relayerService: RelayerService,
+        private readonly prisma: PrismaService
+    ) { }
 
     async issue(dto: CreateCredentialDto): Promise<Credential> {
-        const credential: Credential = {
-            id: `cred_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-            ...dto,
-            issuedAt: new Date(),
-            status: 'pending',
-        };
+        // 1. Get or Create Default Organization (since frontend doesn't send issuerId)
+        let organization = await this.prisma.organization.findFirst();
+        if (!organization) {
+            organization = await this.prisma.organization.create({
+                data: {
+                    name: 'Default Organization',
+                    email: 'default@example.com',
+                }
+            });
+        }
 
-        this.credentials.push(credential);
+        // 2. Create Credential in DB (Pending)
+        const credential = await this.prisma.credential.create({
+            data: {
+                title: dto.title,
+                description: dto.description,
+                recipientName: dto.recipientName,
+                recipientEmail: dto.recipientEmail,
+                issuerId: organization.id,
+                credentialType: dto.credentialType,
+                // STATUS uses default 'pending'
+            }
+        });
 
-        // Simulate blockchain minting (would integrate with CKB/CoTA in production)
-        setTimeout(() => {
-            credential.status = 'minted';
-            credential.txHash = `0x${Math.random().toString(16).substr(2, 64)}`;
-        }, 3000);
+        try {
+            // 3. Relay Transaction
+            const txHash = await this.relayerService.signAndSend(helpers.TransactionSkeleton({}));
 
-        return credential;
+            // 4. Update Credential with Hash
+            return await this.prisma.credential.update({
+                where: { id: credential.id },
+                data: {
+                    txHash: txHash,
+                    status: 'minted',
+                }
+            });
+        } catch (error) {
+            console.error("Minting failed", error);
+            return credential; // Return pending credential
+        }
     }
 
     async findAll(): Promise<Credential[]> {
-        return this.credentials;
+        return this.prisma.credential.findMany();
     }
 
-    async findOne(id: string): Promise<Credential | undefined> {
-        return this.credentials.find(c => c.id === id);
+    async findOne(id: string): Promise<Credential | null> {
+        return this.prisma.credential.findUnique({ where: { id } });
     }
 }

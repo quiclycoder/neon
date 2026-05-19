@@ -16,8 +16,8 @@ const lumos_1 = require("@ckb-lumos/lumos");
 const common_scripts_1 = require("@ckb-lumos/common-scripts");
 let RelayerService = RelayerService_1 = class RelayerService {
     logger = new common_1.Logger(RelayerService_1.name);
-    rpcUrl = 'http://127.0.0.1:8114';
-    indexerUrl = 'http://127.0.0.1:8114';
+    rpcUrl = 'https://testnet.ckb.dev';
+    indexerUrl = 'https://testnet.ckb.dev/indexer';
     rpc;
     privateKey = '0x6c9ed03816e31ddade38006e2329e69bd4645bbd230669f603a5f478a99258c0';
     constructor() {

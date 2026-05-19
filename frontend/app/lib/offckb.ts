@@ -1,9 +1,9 @@
 import { ccc } from "@ckb-ccc/connector-react";
 
 export const OFF_CKB_CONFIG = {
-    rpcUrl: 'http://127.0.0.1:8114',
-    indexerUrl: 'http://127.0.0.1:8114',
-    network: 'devnet',
+    rpcUrl: 'https://testnet.ckb.dev',
+    indexerUrl: 'https://testnet.ckb.dev/indexer',
+    network: 'testnet',
     prefix: 'ckt',
 };
 

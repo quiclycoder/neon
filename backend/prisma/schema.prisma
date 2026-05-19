@@ -4,6 +4,7 @@
 generator client {
   provider = "prisma-client-js"
   engineType = "library"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
@@ -29,7 +30,6 @@ model Credential {
   recipientName  String
   recipientEmail String
   cotaId         String?  @unique
-  ipfsHash       String?
   issuerId       String
   issuer         Organization @relation(fields: [issuerId], references: [id])
   createdAt      DateTime @default(now())

@@ -12,7 +12,6 @@ export declare class CredentialsController {
             recipientName: string;
             recipientEmail: string;
             cotaId: string | null;
-            ipfsHash: string | null;
             issuerId: string;
             createdAt: Date;
             updatedAt: Date;
@@ -28,7 +27,6 @@ export declare class CredentialsController {
         recipientName: string;
         recipientEmail: string;
         cotaId: string | null;
-        ipfsHash: string | null;
         issuerId: string;
         createdAt: Date;
         updatedAt: Date;
@@ -43,7 +41,6 @@ export declare class CredentialsController {
         recipientName: string;
         recipientEmail: string;
         cotaId: string | null;
-        ipfsHash: string | null;
         issuerId: string;
         createdAt: Date;
         updatedAt: Date;

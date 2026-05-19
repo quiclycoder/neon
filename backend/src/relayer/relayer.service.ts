@@ -5,11 +5,11 @@ import { common } from '@ckb-lumos/common-scripts';
 @Injectable()
 export class RelayerService {
     private readonly logger = new Logger(RelayerService.name);
-    private readonly rpcUrl = 'http://127.0.0.1:8114';
-    private readonly indexerUrl = 'http://127.0.0.1:8114'; // OffCKB bundles indexer? Or use RPC
+    private readonly rpcUrl = 'https://testnet.ckb.dev';
+    private readonly indexerUrl = 'https://testnet.ckb.dev/indexer';
     private readonly rpc: RPC;
 
-    // Default OffCKB Account 1 (miner/funded) - Standard Devnet Key
+    // TODO: Replace with a REAL funded Testnet Private Key
     private readonly privateKey = '0x6c9ed03816e31ddade38006e2329e69bd4645bbd230669f603a5f478a99258c0';
 
     constructor() {

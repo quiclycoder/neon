@@ -1,5 +1,5 @@
 export default {
     ckbVersion: "0.113.0",
-    network: "devnet",
+    network: "testnet",
     proxyLogs: true,
 };
